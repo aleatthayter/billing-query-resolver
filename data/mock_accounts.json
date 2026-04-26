@@ -1,0 +1,21 @@
+{
+  "ACC-10042": {
+    "name": "Sarah Chen",
+    "address": "14 Parkview Drive, Doncaster VIC 3108",
+    "plan": "Volta Flex Variable",
+    "nmi": "6305000000",
+    "current_bill": {
+      "period_start": "2026-03-01",
+      "period_end": "2026-03-31",
+      "usage_kwh": 842,
+      "amount_due": 287.45,
+      "due_date": "2026-04-14",
+      "status": "OVERDUE"
+    },
+    "payment_history": [
+      {"date": "2026-03-12", "amount": 195.30, "method": "Direct debit", "status": "Paid"},
+      {"date": "2026-02-11", "amount": 178.90, "method": "Direct debit", "status": "Paid"},
+      {"date": "2026-01-14", "amount": 201.20, "method": "Direct debit", "status": "Paid"}
+    ]
+  }
+}

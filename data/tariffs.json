@@ -1,0 +1,30 @@
+{
+  "Volta Flex Variable": {
+    "description": "Standard variable rate plan with no lock-in contract.",
+    "rates": {
+      "Usage rate": "28.4 c/kWh (all usage)",
+      "Daily supply charge": "89.5 c/day",
+      "Feed-in tariff": "Not applicable"
+    },
+    "notes": "Rates may change with 10 business days notice. No exit fees."
+  },
+  "Volta Time of Use": {
+    "description": "Time-of-use plan with peak, off-peak, and shoulder rates. Requires a smart meter.",
+    "rates": {
+      "Peak (3pm-9pm weekdays)": "42.1 c/kWh",
+      "Shoulder (7am-3pm and 9pm-10pm weekdays, 7am-10pm weekends)": "26.3 c/kWh",
+      "Off-peak (10pm-7am daily)": "14.7 c/kWh",
+      "Daily supply charge": "89.5 c/day"
+    },
+    "notes": "Best suited to customers who can shift usage to off-peak hours. Requires a smart meter installation."
+  },
+  "Volta Solar Saver": {
+    "description": "Plan designed for customers with rooftop solar. Includes a competitive feed-in tariff.",
+    "rates": {
+      "Usage rate": "28.4 c/kWh (all usage)",
+      "Daily supply charge": "89.5 c/day",
+      "Feed-in tariff": "8.0 c/kWh exported to grid"
+    },
+    "notes": "Feed-in tariff is credited against your bill each billing period. Requires a bi-directional meter."
+  }
+}
