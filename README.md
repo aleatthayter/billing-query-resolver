@@ -1,8 +1,26 @@
 # Billing Query Resolver
 
-A customer-facing AI support agent for an energy retailer, handling billing enquiries, tariff questions, and account queries over a multi-turn conversation. Demonstrates tool use, context retention across turns, and rules-based escalation to a human agent.
+A customer support AI agent for an energy retailer that handles billing enquiries, account queries, and tariff questions across a multi-turn conversation — with tool use, context retention, and rules-based escalation to a human agent.
 
-Built with Python, LangChain, and Claude (Anthropic).
+## The Problem
+
+Billing queries at an energy retailer are high-volume and repetitive — account balances, payment status, rate explanations. They are also the first touchpoint for customers in financial hardship, where a missed escalation has real consequences. This agent handles the routine tier, grounds every answer in live account data, and escalates consistently when it should.
+
+## How It Works
+
+The agent decides which tool to call based on the customer's question, retrieves the relevant data, and responds. Context is retained across turns so the customer does not need to repeat themselves.
+
+**Tools available:**
+- `get_account_summary` — balance, plan, billing period
+- `get_payment_history` — recent transactions and overdue status
+- `get_tariff_details` — rate, usage charges, supply charge
+- `escalate_to_human` — triggered for hardship, disconnection disputes, and complaints
+
+Escalation to a human agent passes a full conversation summary so the handover is seamless. The agent escalates on every mention of hardship — no discretion, no misses.
+
+## Tech Stack
+
+Python · Claude (Anthropic) · LangChain
 
 ## Setup
 
@@ -11,8 +29,6 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
-Set environment variables:
 
 ```bash
 export ANTHROPIC_API_KEY=your-key
@@ -29,20 +45,20 @@ export LANGCHAIN_PROJECT=billing-query-resolver
 python main.py
 ```
 
-You are playing the role of the customer (account ACC-10042, Sarah Chen). The agent has access to her account, billing, and tariff data. Try:
+You are playing the role of the customer (account ACC-10042, Sarah Chen). Try:
 
-- "Why is my bill so high this month?"
-- "What rate am I on?"
-- "Has my last payment gone through?"
-- "I can't afford to pay this bill" — triggers escalation to a human agent
+- `"Why is my bill so high this month?"`
+- `"What rate am I on?"`
+- `"Has my last payment gone through?"`
+- `"I can't afford to pay this"` — triggers escalation to a human agent
 
-## Project structure
+## Project Structure
 
 ```
 main.py              # entry point
 agent/
   agent.py           # conversation loop, LLM setup, tool execution
-  tools.py           # tool definitions (account summary, payments, tariff, escalation)
+  tools.py           # tool definitions
 data/
   mock_accounts.json # mock customer account data
   tariffs.json       # mock tariff plan data
